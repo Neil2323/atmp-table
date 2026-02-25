@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>List of Authorised ATMPs – EMA/CAT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --gtmp: #4f46e5;
+      --ctmp: #0ea5e9;
+      --tep: #10b981;
+      --badge-text: #fff;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+      --withdrawn: #f87171;
+      --active: #22c55e;
+      --pending: #f59e0b;
+      --border: #e0e7ff;
+      --shadow: 0 4px 24px rgba(79,70,229,0.08);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gtmp);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--gtmp);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(120deg, #4f46e5 0%, #0ea5e9 60%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-top: 0.25rem;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      margin-top: 1rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Table wrapper */
+    .table-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.9rem 1rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child { border-radius: 0; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f5f3ff; }
+
+    td {
+      padding: 0.75rem 1rem;
+      vertical-align: middle;
+    }
+
+    .drug-name {
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Type badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-gtmp { background: var(--gtmp); color: #fff; }
+    .badge-ctmp { background: var(--ctmp); color: #fff; }
+    .badge-tep  { background: var(--tep);  color: #fff; }
+    .badge-combined { background: #8b5cf6; color: #fff; }
+
+    /* Status icons */
+    .status-active::before   { content: '●'; color: var(--active); margin-right: 0.25em; }
+    .status-withdrawn::before { content: '●'; color: var(--withdrawn); margin-right: 0.25em; }
+    .status-pending::before  { content: '●'; color: var(--pending); margin-right: 0.25em; }
+
+    .comment {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .comment.withdrawn { color: var(--withdrawn); font-style: normal; font-weight: 500; }
+
+    /* Yes/No pills */
+    .yes { color: #16a34a; font-weight: 600; }
+    .no  { color: #9ca3af; font-weight: 400; }
+
+    /* Footer */
+    .table-footer {
+      max-width: 960px;
+      margin: 1.5rem auto 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .abbrevs { line-height: 1.7; }
+    .source a { color: var(--gtmp); text-decoration: none; }
+    .source a:hover { text-decoration: underline; }
+
+    @media (max-width: 680px) {
+      td, th { padding: 0.6rem 0.6rem; font-size: 0.78rem; }
+      .drug-name { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">EMA · CAT · December 2025</div>
+  <h1>List of Authorised ATMPs</h1>
+  <p class="subtitle">Advanced Therapy Medicinal Products authorised by the European Medicines Agency</p>
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:#4f46e5"></span> Gene Therapy (GTMP)</div>
+    <div class="legend-item"><span class="dot" style="background:#0ea5e9"></span> Cell Therapy (CTMP)</div>
+    <div class="legend-item"><span class="dot" style="background:#10b981"></span> Tissue Engineered (TEP)</div>
+    <div class="legend-item"><span class="dot" style="background:#22c55e"></span> Active</div>
+    <div class="legend-item"><span class="dot" style="background:#f87171"></span> Withdrawn / Not renewed</div>
+    <div class="legend-item"><span class="dot" style="background:#f59e0b"></span> Opinion pending</div>
+  </div>
+</header>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Auth. Date</th>
+        <th>Orphan</th>
+        <th>PRIME</th>
+        <th>Status / Comment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="drug-name">Chondrocelect</td><td><span class="badge badge-tep">TEP</span></td><td>05 Oct 2009</td><td class="no">No</td><td class="no">No</td><td class="comment withdrawn">MA withdrawn Jul 2016</td></tr>
+      <tr><td class="drug-name">Glybera</td><td><span class="badge badge-gtmp">GTMP</span></td><td>25 Oct 2012</td><td class="yes">Yes</td><td class="no">No</td><td class="comment withdrawn">MA not renewed (Oct 2017)</td></tr>
+      <tr><td class="drug-name">MACI</td><td><span class="badge badge-combined">TEP / Combined</span></td><td>27 Jun 2013</td><td class="no">No</td><td class="no">No</td><td class="comment withdrawn">MA not renewed (Jun 2018)</td></tr>
+      <tr><td class="drug-name">Provenge</td><td><span class="badge badge-ctmp">CTMP</span></td><td>06 Sep 2013</td><td class="no">No</td><td class="no">No</td><td class="comment withdrawn">MA withdrawn May 2015</td></tr>
+      <tr><td class="drug-name">Holoclar</td><td><span class="badge badge-tep">TEP</span></td><td>17 Feb 2015</td><td class="yes">Yes</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Imlygic</td><td><span class="badge badge-gtmp">GTMP</span></td><td>16 Dec 2015</td><td class="no">No</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Strimvelis</td><td><span class="badge badge-gtmp">GTMP</span></td><td>26 May 2016</td><td class="yes">Yes</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Zalmoxis</td><td><span class="badge badge-ctmp">CTMP</span></td><td>18 Aug 2016</td><td class="yes">Yes</td><td class="no">No</td><td class="comment withdrawn">MA withdrawn Oct 2019</td></tr>
+      <tr><td class="drug-name">Spherox</td><td><span class="badge badge-tep">TEP</span></td><td>10 Jul 2017</td><td class="no">No</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Alofisel</td><td><span class="badge badge-ctmp">CTMP</span></td><td>23 Mar 2018</td><td class="yes">Yes</td><td class="no">No</td><td class="comment withdrawn">MA withdrawn Dec 2024</td></tr>
+      <tr><td class="drug-name">Yescarta</td><td><span class="badge badge-gtmp">GTMP</span></td><td>23 Aug 2018</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Kymriah</td><td><span class="badge badge-gtmp">GTMP</span></td><td>23 Aug 2018</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Luxturna</td><td><span class="badge badge-gtmp">GTMP</span></td><td>22 Nov 2018</td><td class="yes">Yes</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Zynteglo</td><td><span class="badge badge-gtmp">GTMP</span></td><td>29 May 2019</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="comment withdrawn">MA withdrawn Mar 2022</td></tr>
+      <tr><td class="drug-name">Zolgensma</td><td><span class="badge badge-gtmp">GTMP</span></td><td>18 May 2020</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Libmeldy</td><td><span class="badge badge-gtmp">GTMP</span></td><td>17 Dec 2020</td><td class="yes">Yes</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Tecartus</td><td><span class="badge badge-gtmp">GTMP</span></td><td>14 Dec 2020</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Skysona</td><td><span class="badge badge-gtmp">GTMP</span></td><td>16 Jul 2021</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="comment withdrawn">MA withdrawn Nov 2021</td></tr>
+      <tr><td class="drug-name">Abecma</td><td><span class="badge badge-gtmp">GTMP</span></td><td>18 Aug 2021</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Breyanzi</td><td><span class="badge badge-gtmp">GTMP</span></td><td>04 Apr 2022</td><td class="no">No</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Carvykti</td><td><span class="badge badge-gtmp">GTMP</span></td><td>25 May 2022</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Upstaza</td><td><span class="badge badge-gtmp">GTMP</span></td><td>18 Jul 2022</td><td class="yes">Yes</td><td class="no">No</td><td></td></tr>
+      <tr><td class="drug-name">Roctavian</td><td><span class="badge badge-gtmp">GTMP</span></td><td>24 Aug 2022</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Ebvallo</td><td><span class="badge badge-ctmp">CTMP</span></td><td>16 Dec 2022</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Hemgenix</td><td><span class="badge badge-gtmp">GTMP</span></td><td>20 Feb 2023</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Casgevy</td><td><span class="badge badge-gtmp">GTMP</span></td><td>09 Feb 2024</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Beqvez</td><td><span class="badge badge-gtmp">GTMP</span></td><td>24 Jul 2024</td><td class="no">No</td><td class="yes">Yes</td><td class="comment withdrawn">MA withdrawn May 2025</td></tr>
+      <tr><td class="drug-name">Vyjuvek</td><td><span class="badge badge-gtmp">GTMP</span></td><td>23 Apr 2025</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Aucatzyl</td><td><span class="badge badge-gtmp">GTMP</span></td><td>17 Jul 2025</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Zemcelpro</td><td><span class="badge badge-ctmp">CTMP</span></td><td>25 Aug 2025</td><td class="yes">Yes</td><td class="yes">Yes</td><td></td></tr>
+      <tr><td class="drug-name">Waskyra</td><td><span class="badge badge-gtmp">GTMP</span></td><td>Opinion Nov 2025</td><td class="yes">Yes</td><td class="no">No</td><td class="comment">Positive CHMP opinion adopted</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-footer">
+  <div class="abbrevs">
+    <strong>Abbreviations:</strong> ATMP: Advanced Therapy Medicinal Product · GTMP: Gene Therapy Medicinal Product ·
+    CTMP: Cell Therapy Medicinal Product · TEP: Tissue Engineered Product · MA: Marketing Authorisation ·
+    PRIME: PRIority MEdicines scheme
+  </div>
+  <div class="source">Source: <a href="https://www.ema.europa.eu" target="_blank">EMA/CAT/380337/2025</a> · December 2025</div>
+</div>
+
+</body>
+</html>
